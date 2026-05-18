@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAdmin - Dashboard | Plastik Xirurgiya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>MedAdmin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#" data-section="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                    <li><a href="#" data-section="products"><i class="fas fa-pills"></i><span>Dorilar</span></a></li>
+                    <li><a href="#" data-section="orders"><i class="fas fa-shopping-cart"></i><span>Buyurtmalar</span></a></li>
+                    <li><a href="#" data-section="customers"><i class="fas fa-users"></i><span>Mijozlar</span></a></li>
+                    <li><a href="#" data-section="operators"><i class="fas fa-user-nurse"></i><span>Operatorlar</span></a></li>
+                    <li><a href="#" data-section="reports"><i class="fas fa-chart-bar"></i><span>Hisobotlar</span></a></li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="user-details">
+                        <div class="user-name" id="adminName">Admin</div>
+                        <div class="user-role">Bosh Administrator</div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn" title="Chiqish"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h2 class="page-title" id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="notification" id="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="date-display" id="currentDate"></div>
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="section-header">
+                        <h1>📊 Umumiy Ko'rsatkichlar</h1>
+                        <p>Bugungi holat bo'yicha statistika</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card primary">
+                            <div class="stat-icon"><i class="fas fa-capsules"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalProducts">245</h3>
+                                <p>Dorilar soni</p>
+                            </div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalOrders">1,284</h3>
+                                <p>Buyurtmalar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalCustomers">856</h3>
+                                <p>Mijozlar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info">
+                            <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                            <div class="stat-info">
+                                <h3 id="monthlyRevenue">24.5M</h3>
+                                <p>Oylik tushum</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-row">
+                        <div class="chart-card large">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-line"></i> Sotuv Dinamikasi (6 oy)</h3>
+                            </div>
+                            <div class="chart-container"><canvas id="salesChart"></canvas></div>
+                        </div>
+                        <div class="chart-card small">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-pie"></i> Mahsulotlar</h3>
+                            </div>
+                            <div class="chart-container"><canvas id="productsChart"></canvas></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tables-row">
+                        <div class="table-card full-width">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock"></i> So'nggi Buyurtmalar</h3>
+                                <button class="btn-text">Barchasini ko'rish</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>ID</th><th>Mijoz</th><th>Mahsulot</th><th>Summa</th><th>Status</th><th>Sana</th></tr>
+                                </thead>
+                                <tbody id="recentOrders"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Products Section -->
+                <section id="products" class="content-section">
+                    <div class="section-header">
+                        <h1>💊 Dorilar va Mahsulotlar</h1>
+                        <p>Ombor va narxlarni boshqarish</p>
+                    </div>
+                    <div class="action-bar">
+                        <div class="search-filter">
+                            <input type="text" class="search-input" placeholder="Qidiruv...">
+                            <select class="filter-select"><option>Barcha kategoriyalar</option><option>Dorilar</option><option>Kosmetika</option><option>Vitaminlar</option></select>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Qo'shish</button>
+                    </div>
+                    <div class="table-card">
+                        <table class="data-table">
+                            <thead><tr><th>Nomi</th><th>Kategoriya</th><th>Narx</th><th>Ombor</th><th>Status</th><th>Amallar</th></tr></thead>
+                            <tbody id="productsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Orders Section -->
+                <section id="orders" class="content-section">
+                    <div class="section-header"><h1>🛒 Buyurtmalar</h1><p>Buyurtmalarni kuzatish</p></div>
+                    <div class="table-card">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Mijoz</th><th>Mahsulotlar</th><th>Summa</th><th>Status</th><th>Sana</th></tr></thead>
+                            <tbody id="ordersTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Customers Section -->
+                <section id="customers" class="content-section">
+                    <div class="section-header"><h1>👥 Mijozlar Bazasi</h1><p>Barcha mijozlar ma'lumotlari</p></div>
+                    <div class="table-card">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Ism</th><th>Telefon</th><th>Email</th><th>Buyurtmalar</th><th>Ro'yxatdan</th></tr></thead>
+                            <tbody id="customersTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Operators Section -->
+                <section id="operators" class="content-section">
+                    <div class="section-header"><h1>👩‍⚕️ Operatorlar</h1><p>Xodimlarni boshqarish</p></div>
+                    <div class="table-card">
+                        <table class="data-table">
+                            <thead><tr><th>Ism</th><th>Lavozim</th><th>Telefon</th><th>Status</th><th>Buyurtmalar</th></tr></thead>
+                            <tbody id="operatorsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Reports Section -->
+                <section id="reports" class="content-section">
+                    <div class="section-header"><h1>📈 Hisobotlar</h1><p>Moliyaviy va sotuv hisobotlari</p></div>
+                    <div class="stats-grid">
+                        <div class="stat-card success"><div class="stat-icon"><i class="fas fa-calendar-day"></i></div><div class="stat-info"><h3>2.4M</h3><p>Kunlik</p></div></div>
+                        <div class="stat-card primary"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><h3>15.8M</h3><p>Haftalik</p></div></div>
+                        <div class="stat-card warning"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-info"><h3>24.5M</h3><p>Oylik</p></div></div>
+                        <div class="stat-card info"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><h3>186M</h3><p>Yillik</p></div></div>
+                    </div>
+                    <div class="charts-row">
+                        <div class="chart-card large">
+                            <div class="chart-header"><h3><i class="fas fa-chart-area"></i> Oylik Sotuv</h3></div>
+                            <div class="chart-container"><canvas id="monthlyChart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
